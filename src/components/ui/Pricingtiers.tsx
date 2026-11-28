@@ -36,7 +36,7 @@ function openWhatsApp(tier: PricingTier) {
 
 export function PricingTiers() {
   return (
-    <section className="section-band">
+    <section id="packages" className="section-band scroll-mt-24">
       <div className="mx-auto max-w-[90rem] px-4 sm:px-5 lg:px-8">
         <SectionHeader
           eyebrow="Ready-Made Packages"
@@ -46,57 +46,64 @@ export function PricingTiers() {
 
         <div className="grid gap-5 md:grid-cols-3 md:gap-7">
           {pricingTiers.map((tier) => (
-            <div
-              key={tier.name}
-              className={cn(
-                "reveal relative flex flex-col rounded-lg border bg-card p-5 shadow-cinematic md:p-6 xl:p-8",
-                tier.highlighted ? "border-primary shadow-gold md:-translate-y-3" : "border-border",
-              )}
-            >
-              {tier.highlighted ? (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
-                  Recommended
-                </span>
-              ) : null}
-
-              <p className="inline-flex w-fit rounded-full bg-[#F3E0C2] px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#8A5A20]">
-                {tier.category}
-              </p>
-              <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-foreground">
-                {tier.name}
-              </h3>
-              <div className="mt-2">
-                <span className="block whitespace-nowrap font-mono text-xl font-medium tracking-tight text-foreground md:text-lg lg:text-xl xl:text-3xl">
-                  {tier.price}
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">{tier.description}</p>
-
-              <p className="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Coverage options
-              </p>
-              <ul className="mt-3 flex-1 space-y-3">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/90">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-6 rounded-r-md border-l-2 border-primary bg-secondary/70 px-3 py-2.5 text-sm leading-6 text-muted-foreground">
-                <span className="font-semibold text-foreground">Suitable for: </span>
-                {tier.suitableFor}
-              </p>
-
-              <Button
-                variant={tier.highlighted ? "gold" : "outlineGold"}
-                className="mt-8 w-full"
-                onClick={() => openWhatsApp(tier)}
+            // Outer wrapper: scroll reveal animation ONLY
+            <div key={tier.name} className="reveal">
+              {/* Inner card: hover / lift effects ONLY (so they never fight the reveal) */}
+              <div
+                className={cn(
+                  "relative flex h-full cursor-pointer flex-col rounded-lg border bg-card p-5 will-change-transform md:p-6 xl:p-8",
+                  "motion-safe:transition-[translate,scale,border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-out",
+                  "hover:border-primary/80 motion-safe:hover:scale-[1.01]",
+                  tier.highlighted
+                    ? "border-primary/80 ring-1 ring-primary/40 shadow-[0_20px_52px_-16px_color-mix(in_oklab,var(--primary)_42%,transparent)] hover:shadow-[0_24px_60px_-16px_color-mix(in_oklab,var(--primary)_52%,transparent)] md:-translate-y-3"
+                    : "border-border shadow-cinematic hover:shadow-[0_18px_48px_-14px_color-mix(in_oklab,var(--primary)_30%,transparent)]",
+                )}
               >
-                Enquire Now
-                <ArrowRight className="size-4" />
-              </Button>
+                {tier.highlighted ? (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
+                    Recommended
+                  </span>
+                ) : null}
+
+                <p className="inline-flex w-fit rounded-full bg-[#F3E0C2] px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#8A5A20]">
+                  {tier.category}
+                </p>
+                <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-foreground">
+                  {tier.name}
+                </h3>
+                <div className="mt-2">
+                  <span className="block whitespace-nowrap font-mono text-xl font-medium tracking-tight text-foreground md:text-lg lg:text-xl xl:text-3xl">
+                    {tier.price}
+                  </span>
+                </div>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">{tier.description}</p>
+
+                <p className="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Coverage options
+                </p>
+                <ul className="mt-3 flex-1 space-y-3">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-6 rounded-r-md border-l-2 border-primary bg-secondary/70 px-3 py-2.5 text-sm leading-6 text-muted-foreground">
+                  <span className="font-semibold text-foreground">Suitable for: </span>
+                  {tier.suitableFor}
+                </p>
+
+                <Button
+                  variant={tier.highlighted ? "gold" : "outlineGold"}
+                  className="mt-8 w-full"
+                  onClick={() => openWhatsApp(tier)}
+                >
+                  Enquire Now
+                  <ArrowRight className="size-4" />
+                </Button>
+              </div>
             </div>
           ))}
         </div>

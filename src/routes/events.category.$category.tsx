@@ -156,8 +156,20 @@ function EventCategoryPage() {
               {category.bottomCta.description}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Button asChild variant="gold" size="lg">
-                <Link to="/contact" search={{ service: category.label, event: undefined }}>
+              <Button
+                asChild
+                variant={category.bottomCta.primary === "Check Your Date" ? "ghostGold" : "gold"}
+                size="lg"
+                className={cn(
+                  category.bottomCta.primary === "Check Your Date" &&
+                    "h-12 px-9 motion-safe:transition-[background-color,color,box-shadow,transform] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-gold hover:bg-primary hover:text-primary-foreground",
+                )}
+              >
+                <Link
+                  to="/contact"
+                  search={{ service: category.label, event: undefined }}
+                  hash={category.bottomCta.primary === "Check Your Date" ? "enquiry" : undefined}
+                >
                   {category.bottomCta.primary} <ArrowRight className="size-4" />
                 </Link>
               </Button>

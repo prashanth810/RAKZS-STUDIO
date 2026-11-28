@@ -18,8 +18,17 @@ export function PackagesCTA() {
           </p>
         </div>
 
-        <Button asChild variant="gold" className="reveal shrink-0">
-          <Link to="/contact" search={{ service: undefined, event: undefined }}>
+        <Button
+          asChild
+          variant="ghostGold"
+          size="lg"
+          className="reveal h-12 shrink-0 border border-primary px-9 motion-safe:transition-[background-color,color,box-shadow,transform] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-gold hover:bg-primary hover:text-primary-foreground"
+        >
+          <Link
+            to="/contact"
+            search={{ service: undefined, event: undefined }}
+            hash="enquiry"
+          >
             Check Your Date
             <ArrowRight className="size-4" />
           </Link>

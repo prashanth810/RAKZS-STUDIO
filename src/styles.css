@@ -124,6 +124,17 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
+
+  :where(button, a) svg[class*="lucide-arrow-"] {
+    transition: transform 280ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  button:hover svg[class*="lucide-arrow-"],
+  button:focus-visible svg[class*="lucide-arrow-"],
+  a:hover svg[class*="lucide-arrow-"],
+  a:focus-visible svg[class*="lucide-arrow-"] {
+    transform: rotate(45deg);
+  }
 }
 
 @utility section-band {
@@ -183,9 +194,9 @@
 }
 
 @utility reveal {
-  animation: reveal-up 800ms cubic-bezier(.2, .7, .2, 1) both;
+  animation: reveal-up 700ms cubic-bezier(.2, .7, .2, 1) both;
   animation-timeline: view();
-  animation-range: entry 0% cover 28%;
+  animation-range: entry 0% entry 60%;
 }
 
 @utility animate-hero-in {

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import editorialHero from "@/assets/rakzs-commercial-fashion.jpg";
 import { PageHero } from "@/components/rakzs/PageHero";
-import { getEventsByServiceCategory, serviceCategories } from "@/data/events";
+import { serviceCategories } from "@/data/events";
+import { getSubPagesByCategory } from "@/data/subPages";
 import { CategoryCard } from "@/components/ui/Categorycard";
 
 export const Route = createFileRoute("/events/")({
@@ -41,7 +42,7 @@ function EventsPage() {
               <div key={category.slug} className={index % 5 === 0 ? "lg:col-span-2" : ""}>
                 <CategoryCard
                   category={category}
-                  count={getEventsByServiceCategory(category).length}
+                  count={getSubPagesByCategory(category.slug).length}
                   featured={index % 5 === 0}
                 />
               </div>

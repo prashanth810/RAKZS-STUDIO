@@ -14,6 +14,7 @@ import { services } from "@/data/site";
 import { CategoryCard } from "@/components/ui/Categorycard";
 import { ProcessTimeline } from "@/data/Subpagetemplate";
 import enquireImg from "@/assets/enquire.png";
+import understandImg from "@/assets/understand.png";
 import planImg from "@/assets/plan.png";
 import captureImg from "@/assets/capture.png";
 import refineDeliverImg from "@/assets/refine_deliver.png";
@@ -84,15 +85,18 @@ const homeProcess = {
   title: "From the first conversation\nto the memories you keep.",
   steps: [
     { title: "Enquire", text: "Tell us about your event, date and requirements." },
-    { title: "Plan", text: "We discuss your ideas and plan the coverage." },
+    { title: "Understand", text: "We learn what matters most to you and your occasion." },
+    { title: "Plan", text: "We prepare the coverage around your priorities." },
     { title: "Capture", text: "We photograph and film the moments that matter." },
-    { title: "Refine", text: "We carefully select and edit your photographs and films." },
-    { title: "Deliver", text: "Your memories are prepared in the agreed formats." },
+    {
+      title: "Refine & Deliver",
+      text: "We carefully edit and prepare your agreed photographs and films.",
+    },
   ],
 };
 
 // one image per step (same illustrations used on the event pages)
-const homeProcessImages = [enquireImg, planImg, captureImg, refineDeliverImg, refineDeliverImg];
+const homeProcessImages = [enquireImg, understandImg, planImg, captureImg, refineDeliverImg];
 
 /** Home-page service cards (approved copy). Images/links come from serviceCategories by slug. */
 const serviceCards: Record<
@@ -246,7 +250,7 @@ function HomePage() {
               loading="lazy"
               width={1408}
               height={1008}
-              className="absolute inset-0 size-full object-cover"
+              className="absolute inset-0 size-full object-cover image-zoom"
             />
           </div>
           <div className="reveal">

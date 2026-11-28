@@ -72,6 +72,7 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
+              {...(item.to === "/packages" ? { hash: () => "packages" } : {})}
               className={cn(
                 "nav-underline text-sm font-medium transition-colors",
                 overHomeVideo
@@ -91,7 +92,11 @@ export function Header() {
             className={overHomeVideo ? "text-on-media-accent hover:text-on-media" : undefined}
           />
           <Button asChild variant="gold" size="lg">
-            <Link to="/contact" search={{ service: undefined, event: undefined }}>
+            <Link
+              to="/contact"
+              hash="enquiry"
+              search={{ service: undefined, event: undefined }}
+            >
               Contact
             </Link>
           </Button>
@@ -131,6 +136,7 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
+              {...(item.to === "/packages" ? { hash: () => "packages" } : {})}
               onClick={() => setOpen(false)}
               className={cn(
                 "rounded-md px-3 py-3 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
@@ -143,6 +149,7 @@ export function Header() {
           <Button asChild variant="gold" className="mt-3 w-full">
             <Link
               to="/contact"
+              hash="enquiry"
               onClick={() => setOpen(false)}
               search={{ service: undefined, event: undefined }}
             >

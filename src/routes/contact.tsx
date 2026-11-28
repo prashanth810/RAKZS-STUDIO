@@ -57,7 +57,7 @@ function ContactPage() {
         image={familyHero}
       />
 
-      <section className="section-band">
+      <section id="enquiry" className="section-band scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
           <SectionHeader
             eyebrow="Start an Enquiry"
@@ -98,7 +98,7 @@ function ContactPage() {
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="mt-2 block break-all font-display text-xl text-foreground hover:text-primary sm:break-normal sm:text-2xl"
+                      className="mt-2 block break-all font-sans text-base font-semibold leading-relaxed tracking-normal text-foreground hover:text-primary sm:break-normal"
                     >
                       {item.value}
                     </a>
