@@ -125,16 +125,62 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  :where(button, a) svg[class*="lucide-arrow-"] {
+  :where(button, a) svg[class*="lucide-arrow-right"],
+  :where(button, a) svg[class*="lucide-arrow-up-right"] {
     transition: transform 280ms cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 
-  button:hover svg[class*="lucide-arrow-"],
-  button:focus-visible svg[class*="lucide-arrow-"],
-  a:hover svg[class*="lucide-arrow-"],
-  a:focus-visible svg[class*="lucide-arrow-"] {
+  :where(button, a) svg[class*="lucide-arrow-up-right"] {
     transform: rotate(45deg);
   }
+
+  :where(button, a):is(:hover, :focus-visible) svg[class*="lucide-arrow-right"] {
+    transform: rotate(-45deg);
+  }
+
+  :where(button, a):is(:hover, :focus-visible) svg[class*="lucide-arrow-up-right"] {
+    transform: rotate(0deg);
+  }
+}
+
+:where(button, a).button-arrow-fill:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])) {
+  position: relative;
+  isolation: isolate;
+  transition: background-color 350ms ease, color 350ms ease, box-shadow 350ms ease;
+}
+
+:where(button, a).button-arrow-fill-gold:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])),
+:where(button, a).button-arrow-fill-gold:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])):is(:hover, :focus-visible) {
+  background-color: var(--color-primary);
+}
+
+:where(button, a).button-arrow-fill-outline:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])),
+:where(button, a).button-arrow-fill-outline:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])):is(:hover, :focus-visible) {
+  background-color: transparent;
+}
+
+:where(button, a).button-arrow-fill-gold:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"]))::before,
+:where(button, a).button-arrow-fill-outline:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"]))::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:where(button, a).button-arrow-fill-gold:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"]))::before {
+  background-color: #874722;
+}
+
+:where(button, a).button-arrow-fill-outline:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"]))::before {
+  background-color: var(--color-primary);
+}
+
+:where(button, a).button-arrow-fill:has(> svg:is([class*="lucide-arrow-right"], [class*="lucide-arrow-up-right"])):is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
 }
 
 @utility section-band {
@@ -300,6 +346,53 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
   backface-visibility: hidden;
 }
 
+html.reveal-js .process-steps:not([data-process-visible="true"]) .process-step,
+html.reveal-js .process-steps:not([data-process-visible="true"]) .process-connector {
+  opacity: 0;
+}
+
+.process-steps[data-process-visible="true"] .process-step {
+  animation: process-step-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.process-connector {
+  transform-box: fill-box;
+  transform-origin: left center;
+  color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+}
+
+.process-steps[data-process-visible="true"] .process-connector {
+  animation: process-connector-darken 700ms ease 4200ms forwards;
+}
+
+.process-steps[data-process-visible="true"] .process-step::before {
+  animation: process-mobile-connector-darken 700ms ease 4200ms forwards;
+}
+
+@keyframes process-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes process-connector-darken {
+  to {
+    color: #874722;
+  }
+}
+
+@keyframes process-mobile-connector-darken {
+  to {
+    border-color: #874722;
+  }
+}
+
 @keyframes reveal-move {
   from {
     transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
@@ -345,5 +438,20 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  .process-steps[data-process-visible="true"] .process-step,
+  .process-steps[data-process-visible="true"] .process-connector {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .process-steps[data-process-visible="true"] .process-connector {
+    color: #874722;
+  }
+
+  .process-steps[data-process-visible="true"] .process-step::before {
+    border-color: #874722;
   }
 }

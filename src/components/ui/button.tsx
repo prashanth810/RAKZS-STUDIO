@@ -15,9 +15,9 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        gold: "bg-primary text-primary-foreground shadow-gold hover:bg-primary/88 hover:shadow-cinematic",
-        outlineGold: "border border-primary/55 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
-        ghostGold: "text-primary hover:bg-primary/10 hover:text-foreground",
+        gold: "button-arrow-fill button-arrow-fill-gold bg-primary text-primary-foreground shadow-gold hover:bg-primary/88 hover:shadow-cinematic",
+        outlineGold: "button-arrow-fill button-arrow-fill-outline border border-primary/55 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
+        ghostGold: "button-arrow-fill button-arrow-fill-outline text-primary hover:bg-primary/10 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

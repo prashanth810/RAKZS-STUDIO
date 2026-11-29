@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -362,6 +362,34 @@ export function ProcessTimeline({
   // First line is normal text, remaining line(s) get the gold accent
   const [firstLine, ...restLines] = title.split("\n");
   const total = steps.length;
+  const timelineRef = useRef<HTMLOListElement>(null);
+  const [timelineVisible, setTimelineVisible] = useState(false);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      setTimelineVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setTimelineVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0 },
+    );
+    observer.observe(timeline);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="section-band">
@@ -379,26 +407,28 @@ export function ProcessTimeline({
           </div>
 
           {/* Steps */}
-          <ol className={cn("relative mt-12 grid md:mt-16", processColumns[total])}>
+          <ol
+            ref={timelineRef}
+            data-process-visible={timelineVisible ? "true" : undefined}
+            className={cn("process-steps relative mt-12 grid md:mt-16", processColumns[total])}
+          >
             {/* Dotted wavy connector (desktop only, sits behind the images) */}
             {total === 5 ? (
               <svg
                 aria-hidden="true"
-                data-reveal="fade"
-                data-reveal-delay="900"
                 viewBox="0 0 1000 160"
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute inset-x-0 top-0 hidden h-40 w-full md:block"
               >
                 <path
-                  d="M100,72 C200,72 200,152 300,152 C400,152 400,72 500,72 C600,72 600,152 700,152 C800,152 800,72 900,72"
+                  d="M100,64 C200,64 200,144 300,144 C400,144 400,64 500,64 C600,64 600,144 700,144 C800,144 800,64 900,64"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
                   strokeDasharray="5 6"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
-                  className="text-primary/50"
+                  className="process-connector"
                 />
               </svg>
             ) : null}
@@ -411,15 +441,14 @@ export function ProcessTimeline({
               return (
                 <li
                   key={step.title}
-                  data-reveal="pop"
-                  data-reveal-stagger="200"
                   className={cn(
-                    "relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
+                    "process-step relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
                     isLow && "md:pt-20",
                     // vertical dotted line for mobile
                     !isLast &&
                       "before:absolute before:left-10 before:top-20 before:h-[calc(100%-5rem)] before:border-l-2 before:border-dashed before:border-primary/40 md:before:hidden",
                   )}
+                  style={{ animationDelay: `${index * 800}ms` }}
                 >
                   {/* Image + number badge */}
                   <div className="relative z-10 shrink-0">
@@ -430,10 +459,10 @@ export function ProcessTimeline({
                         loading="lazy"
                         width={130}
                         height={130}
-                        className="size-24 rounded-full bg-card object-cover shadow-lg ring-4 ring-card md:size-35"
+                        className="size-20 rounded-full bg-card object-cover shadow-lg ring-4 ring-card transition duration-500 ease-out hover:scale-105 md:size-30"
                       />
                     ) : (
-                      <div className="size-24 rounded-full bg-secondary shadow-lg ring-4 ring-card md:size-44" />
+                      <div className="size-20 rounded-full bg-secondary shadow-lg ring-4 ring-card md:size-30" />
                     )}
                     <span className="absolute -top-1 left-0 grid size-8 place-items-center rounded-full bg-primary font-display text-xs font-semibold text-primary-foreground shadow-md md:left-3 md:-top-1 md:size-10 md:text-lg">
                       {String(index + 1).padStart(2, "0")}
