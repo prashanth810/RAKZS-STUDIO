@@ -247,6 +247,8 @@
   --reveal-y: 0px;
   --reveal-scale: 1;
   --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --reveal-move-duration: 1400ms;
+  --reveal-fade-duration: 1000ms;
 }
 
 [data-reveal-dir="left"] {
@@ -269,6 +271,20 @@
   --reveal-scale: 0.94;
 }
 
+/* pop: fades in from nothing and springs up with a small bounce */
+[data-reveal-dir="pop"] {
+  --reveal-scale: 0.45;
+  --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --reveal-move-duration: 900ms;
+  --reveal-fade-duration: 650ms;
+}
+
+/* fade: opacity only (off -> on), no movement */
+[data-reveal-dir="fade"] {
+  --reveal-move-duration: 1400ms;
+  --reveal-fade-duration: 1400ms;
+}
+
 /* hidden until the script takes over (prevents a flash before hydration) */
 html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
 :is(.reveal, [data-reveal])[data-reveal-state="idle"] {
@@ -278,8 +294,8 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
 /* slide + fade run as two separate animations so the motion feels soft and continuous */
 :is(.reveal, [data-reveal])[data-reveal-state="in"] {
   animation:
-    reveal-move 1400ms var(--reveal-ease) var(--reveal-delay, 0ms) both,
-    reveal-fade 1000ms ease-out var(--reveal-delay, 0ms) both;
+    reveal-move var(--reveal-move-duration) var(--reveal-ease) var(--reveal-delay, 0ms) both,
+    reveal-fade var(--reveal-fade-duration) ease-out var(--reveal-delay, 0ms) both;
   will-change: transform, opacity;
   backface-visibility: hidden;
 }

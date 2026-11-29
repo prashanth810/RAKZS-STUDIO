@@ -88,7 +88,7 @@ function AboutPage() {
       />
       <section className="section-band">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="reveal">
+          <div className="reveal lg:self-center">
             <p className="section-kicker">Our Story</p>
             <h2 className="mt-4 font-display text-5xl font-semibold">
               Built around people, memories and the stories they share.

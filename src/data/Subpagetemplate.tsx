@@ -366,9 +366,9 @@ export function ProcessTimeline({
   return (
     <section className="section-band">
       <div className="mx-auto max-w-[95%] px-5 lg:px-8">
-        <div data-reveal="up" className="relative overflow-hidden rounded-lg bg-card px-5 py-12 md:px-10 md:py-16">
+        <div className="relative overflow-hidden rounded-lg bg-card px-5 py-12 md:px-10 md:py-16">
           {/* Heading */}
-          <div className="mx-auto max-w-3xl text-center">
+          <div data-reveal="up" className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">{kicker}</p>
             <h3 className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground md:text-5xl">
               {firstLine}
@@ -384,6 +384,8 @@ export function ProcessTimeline({
             {total === 5 ? (
               <svg
                 aria-hidden="true"
+                data-reveal="fade"
+                data-reveal-delay="900"
                 viewBox="0 0 1000 160"
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute inset-x-0 top-0 hidden h-40 w-full md:block"
@@ -409,8 +411,10 @@ export function ProcessTimeline({
               return (
                 <li
                   key={step.title}
+                  data-reveal="pop"
+                  data-reveal-stagger="200"
                   className={cn(
-                    "reveal relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
+                    "relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
                     isLow && "md:pt-20",
                     // vertical dotted line for mobile
                     !isLast &&

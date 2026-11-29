@@ -27,6 +27,12 @@ export const Route = createFileRoute("/packages")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap",
+      },
+    ],
   }),
   component: PackagesPage,
 });

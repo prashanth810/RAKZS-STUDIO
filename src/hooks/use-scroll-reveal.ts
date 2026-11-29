@@ -7,10 +7,10 @@ import { useEffect } from "react";
  */
 export const revealInitScript = `(function(){var d=document.documentElement;d.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady){d.classList.remove('reveal-js');}},4000);})();`;
 
-type Direction = "left" | "right" | "up" | "down" | "zoom";
+type Direction = "left" | "right" | "up" | "down" | "zoom" | "pop" | "fade";
 
 const SELECTOR = ".reveal, [data-reveal]";
-const DIRECTIONS: Direction[] = ["left", "right", "up", "down", "zoom"];
+const DIRECTIONS: Direction[] = ["left", "right", "up", "down", "zoom", "pop", "fade"];
 
 /** Page position that ignores CSS transforms. */
 function pageBox(el: HTMLElement) {
@@ -39,7 +39,7 @@ function siblingIndex(el: HTMLElement) {
 
 /**
  * Decide where an element slides in from:
- *  - data-reveal="left|right|up|down|zoom" always wins
+ *  - data-reveal="left|right|up|down|zoom|pop|fade" always wins
  *  - narrow elements: left side of the screen -> from left, right side -> from right, middle -> from below
  *  - full-width elements (single column / mobile): alternate left, right, left, right…
  */
@@ -116,10 +116,11 @@ export function useScrollReveal() {
           rank = 0;
           rowTop = item.top;
         }
-        const auto = Math.min(row, 3) * 60 + Math.min(rank, 4) * 100;
+        const stagger = Number(item.el.dataset.revealStagger) || 100;
+        const auto = Math.min(row, 3) * 60 + Math.min(rank, 7) * stagger;
         const custom = item.el.dataset.revealDelay;
         const delay = custom !== undefined ? Number(custom) || 0 : auto;
-        rank += 1;
+        if (custom === undefined) rank += 1;
 
         item.el.dataset.revealDir = pickDirection(item.el);
         item.el.style.setProperty("--reveal-delay", `${delay}ms`);

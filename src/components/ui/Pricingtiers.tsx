@@ -72,7 +72,10 @@ export function PricingTiers() {
                   {tier.name}
                 </h3>
                 <div className="mt-2">
-                  <span className="block whitespace-nowrap font-mono text-xl font-medium tracking-tight text-foreground md:text-lg lg:text-xl xl:text-3xl">
+                  <span
+                    className="block whitespace-nowrap text-xl font-semibold tracking-tight text-foreground md:text-lg lg:text-xl xl:text-3xl"
+                    style={{ fontFamily: "Oswald, sans-serif" }}
+                  >
                     {tier.price}
                   </span>
                 </div>
