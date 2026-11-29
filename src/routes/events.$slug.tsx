@@ -87,7 +87,7 @@ function LegacyEventDetail({ event }: { event: EventItem }) {
         />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8">
-          <div className="max-w-3xl animate-hero-in">
+          <div data-reveal="left" className="max-w-3xl">
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-on-media-accent">
               {event.category}
             </p>
@@ -290,7 +290,7 @@ function LegacyEventDetail({ event }: { event: EventItem }) {
               <EventCard key={item.slug} event={item} />
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div data-reveal="up" className="mt-12 text-center">
             <Button asChild variant="outlineGold">
               <Link to="/events">
                 <ArrowLeft className="size-4" /> Back to All Events

@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/rakzs/Footer";
 import { Header } from "@/components/rakzs/Header";
 import { themeInitScript } from "@/components/rakzs/ThemeToggle";
+import { revealInitScript, useScrollReveal } from "@/hooks/use-scroll-reveal";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { WhatsAppFloat } from "@/components/ui/Whatsappfloat";
@@ -103,10 +104,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealInitScript }} />
       </head>
       <body>
         {children}
@@ -120,6 +122,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const hash = useRouterState({ select: (state) => state.location.hash });
+
+  // Left / right / up scroll animations for every page (cards, boxes, text, images)
+  useScrollReveal();
 
   useEffect(() => {
     if (hash) return;

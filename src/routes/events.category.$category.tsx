@@ -120,20 +120,28 @@ function EventCategoryPage() {
         <section className="section-band bg-card">
           <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
             {category.seo.eyebrow ? (
-              <p className="section-kicker mb-4">{category.seo.eyebrow}</p>
+              <p data-reveal="up" className="section-kicker mb-4">
+                {category.seo.eyebrow}
+              </p>
             ) : null}
             <h2 className="reveal font-display text-4xl font-semibold leading-tight text-foreground md:text-5xl">
               {category.seo.title}
             </h2>
             {category.seo.paragraphs.map((text) => (
-              <p key={text} className="mt-6 text-base leading-8 text-muted-foreground">
+              <p
+                key={text}
+                data-reveal="up"
+                className="mt-6 text-base leading-8 text-muted-foreground"
+              >
                 {text}
               </p>
             ))}
             {category.seo.note ? (
-              <p className="mt-6 text-sm font-semibold text-primary">{category.seo.note}</p>
+              <p data-reveal="up" className="mt-6 text-sm font-semibold text-primary">
+                {category.seo.note}
+              </p>
             ) : null}
-            <Button asChild variant="outlineGold" className="mt-8">
+            <Button asChild variant="outlineGold" className="mt-8" data-reveal="up">
               <Link to="/services">
                 {category.seo.cta} <ArrowRight className="size-4" />
               </Link>
@@ -152,10 +160,10 @@ function EventCategoryPage() {
             <h2 className="reveal font-display text-4xl font-semibold leading-tight text-foreground md:text-6xl">
               {category.bottomCta.title}
             </h2>
-            <p className="mt-6 text-base leading-8 text-muted-foreground">
+            <p data-reveal="up" className="mt-6 text-base leading-8 text-muted-foreground">
               {category.bottomCta.description}
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div data-reveal="up" className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Button
                 asChild
                 variant={category.bottomCta.primary === "Check Your Date" ? "ghostGold" : "gold"}
@@ -181,7 +189,7 @@ function EventCategoryPage() {
         </section>
       ) : null}
 
-      <div className="pb-20 text-center">
+      <div data-reveal="up" className="pb-20 text-center">
         <Button asChild variant="outlineGold">
           <Link to="/events">
             <ArrowLeft className="size-4" /> Back to All Categories
@@ -477,7 +485,7 @@ function ArtOfNoticing({ categorySlug }: { categorySlug: string }) {
 
   return (
     <section className="section-band" aria-labelledby="art-of-noticing-heading">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+      <div data-reveal="up" className="mx-auto max-w-7xl px-5 lg:px-8">
         <Carousel
           setApi={setApi}
           opts={{ loop: slides.length > 1, startIndex }}

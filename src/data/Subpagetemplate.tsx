@@ -103,7 +103,7 @@ export function SubPageTemplate({ page, categoryLabel }: { page: SubPage; catego
         />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 lg:px-8">
-          <div className={cn("animate-hero-in", hero.compact ? "max-w-3xl" : "max-w-2xl")}>
+          <div data-reveal="left" className={cn(hero.compact ? "max-w-3xl" : "max-w-2xl")}>
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-on-media-accent">
               {hero.kicker}
             </p>
@@ -249,7 +249,7 @@ export function SubPageTemplate({ page, categoryLabel }: { page: SubPage; catego
           </div>
           <SubPageGallery images={gallery.images} title={page.card.title} />
           {gallery.cta ? (
-            <div className="mt-8 text-center">
+            <div data-reveal="up" className="mt-8 text-center">
               <Button asChild variant="gold">
                 <Link to="/events/category/$category" params={{ category: page.categorySlug }}>
                   {gallery.cta} <ArrowRight />
@@ -297,7 +297,7 @@ export function SubPageTemplate({ page, categoryLabel }: { page: SubPage; catego
             </div>
           ) : null}
           {packages.cta ? (
-            <div className="mt-8 text-center">
+            <div data-reveal="up" className="mt-8 text-center">
               <Button asChild variant="gold" size="lg">
                 <Link to="/contact" search={{ service: categoryLabel, event: page.card.title }}>
                   {packages.cta} <ArrowRight />
@@ -366,7 +366,7 @@ export function ProcessTimeline({
   return (
     <section className="section-band">
       <div className="mx-auto max-w-[95%] px-5 lg:px-8">
-        <div className="reveal relative overflow-hidden rounded-lg bg-card px-5 py-12 md:px-10 md:py-16">
+        <div data-reveal="up" className="relative overflow-hidden rounded-lg bg-card px-5 py-12 md:px-10 md:py-16">
           {/* Heading */}
           <div className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">{kicker}</p>
@@ -410,7 +410,7 @@ export function ProcessTimeline({
                 <li
                   key={step.title}
                   className={cn(
-                    "relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
+                    "reveal relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
                     isLow && "md:pt-20",
                     // vertical dotted line for mobile
                     !isLast &&
@@ -484,7 +484,7 @@ function SubPageGallery({ images, title }: { images: string[]; title: string }) 
       type="button"
       onClick={() => setActive(index)}
       aria-label={`Open ${title} gallery image ${index + 1}`}
-      className={cn("group overflow-hidden rounded-lg", className)}
+      className={cn("reveal group overflow-hidden rounded-lg", className)}
     >
       <img
         src={image}
@@ -499,7 +499,7 @@ function SubPageGallery({ images, title }: { images: string[]; title: string }) 
 
   return (
     <>
-      <div className="reveal mt-10 grid gap-4 md:h-[28rem] md:grid-cols-[1.35fr_1fr]">
+      <div className="mt-10 grid gap-4 md:h-[28rem] md:grid-cols-[1.35fr_1fr]">
         {first ? tile(first, 0, "h-72 md:h-full md:min-h-0") : null}
         <div className="grid gap-4 md:h-full md:min-h-0 md:grid-rows-2">
           {stacked.map((image, i) => tile(image, i + 1, "h-52 md:h-full md:min-h-0"))}
@@ -572,7 +572,7 @@ function SubPageFaq({ items }: { items: { question: string; answer: string }[] }
           <div
             key={item.question}
             className={cn(
-              "overflow-hidden rounded-lg border bg-background transition-colors",
+              "reveal overflow-hidden rounded-lg border bg-background transition-colors",
               isOpen ? "border-primary/50" : "border-border",
             )}
           >

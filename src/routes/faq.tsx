@@ -48,15 +48,20 @@ function FAQPage() {
 
       <section className="section-band bg-card">
         <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <p className="section-kicker">Still Wondering?</p>
-          <h2 className="mt-4 font-display text-4xl font-semibold text-foreground md:text-6xl">
+          <p data-reveal="up" className="section-kicker">
+            Still Wondering?
+          </p>
+          <h2
+            data-reveal="left"
+            className="mt-4 font-display text-4xl font-semibold text-foreground md:text-6xl"
+          >
             Ask us anything about your shoot.
           </h2>
-          <p className="mt-5 text-base leading-8 text-muted-foreground">
+          <p data-reveal="right" className="mt-5 text-base leading-8 text-muted-foreground">
             Share your date and requirements, and we will reply with a considered plan and a custom
             quote.
           </p>
-          <Button asChild variant="gold" size="lg" className="mt-8">
+          <Button asChild variant="gold" size="lg" className="mt-8" data-reveal="up">
             <Link to="/contact" search={{ event: undefined, service: undefined }}>
               Start an Enquiry <ArrowRight />
             </Link>

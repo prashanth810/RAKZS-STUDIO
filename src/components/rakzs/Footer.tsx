@@ -10,7 +10,6 @@ const quickLinks = [
   { label: "Services", to: "/events" },
   { label: "Packages", to: "/packages" },
   { label: "Contact", to: "/contact" },
-  { label: "FAQ", to: "/faq" },
   { label: "Privacy Policy", to: "/privacy-policy" },
 ] as const;
 
@@ -37,7 +36,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-border bg-card text-card-foreground">
       <div className="mountain-silhouette pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-60" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.25fr_0.8fr_0.8fr_1fr] lg:px-8">
-        <div>
+        <div className="reveal">
           <Link to="/" className="group flex items-center gap-3">
             <img
               src={RAKZS_Logo}
@@ -76,7 +75,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
+        <div className="reveal">
           <h3 className="font-display text-lg text-foreground">Quick Links</h3>
           <ul className="mt-5 grid gap-3 text-sm text-muted-foreground">
             {quickLinks.map((link) => (
@@ -89,7 +88,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="reveal">
           <h3 className="font-display text-lg text-foreground">Our Services</h3>
           <ul className="mt-5 grid gap-3 text-sm text-muted-foreground">
             {serviceLinks.map(({ label, value }) => (
@@ -106,7 +105,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="reveal">
           <h3 className="font-display text-lg text-foreground">Contact Details</h3>
           <div className="mt-5 grid gap-4 text-sm text-muted-foreground">
             <span className="flex gap-3">
@@ -167,7 +166,9 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-border px-5 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} RAKZS Studio. All rights reserved.
+        <span data-reveal="up" className="inline-block">
+          © {new Date().getFullYear()} RAKZS Studio. All rights reserved.
+        </span>
       </div>
     </footer>
   );

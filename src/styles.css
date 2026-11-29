@@ -193,14 +193,8 @@
   }
 }
 
-@utility reveal {
-  animation: reveal-up 700ms cubic-bezier(.2, .7, .2, 1) both;
-  animation-timeline: view();
-  animation-range: entry 0% entry 60%;
-}
-
 @utility animate-hero-in {
-  animation: hero-in 1s cubic-bezier(.2, .7, .2, 1) both;
+  animation: hero-in 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @utility animate-fade-in {
@@ -219,12 +213,12 @@
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateX(-56px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
@@ -238,15 +232,75 @@
   }
 }
 
-@keyframes reveal-up {
+/* ─────────────────────────────────────────────────────────────
+   Scroll reveal  (driven by hooks/use-scroll-reveal.ts)
+   .reveal or [data-reveal] elements glide in from the left / right / bottom
+   ONE time, the first time they are scrolled into view. Scrolling back up
+   just scrolls normally (no animation).
+   data-reveal="left | right | up | down | zoom"  (optional, otherwise automatic)
+   data-reveal-delay="200"                         (optional, milliseconds)
+   ───────────────────────────────────────────────────────────── */
+.reveal,
+[data-reveal] {
+  --reveal-distance: clamp(32px, 5vw, 80px);
+  --reveal-x: 0px;
+  --reveal-y: 0px;
+  --reveal-scale: 1;
+  --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-reveal-dir="left"] {
+  --reveal-x: calc(var(--reveal-distance) * -1);
+}
+
+[data-reveal-dir="right"] {
+  --reveal-x: var(--reveal-distance);
+}
+
+[data-reveal-dir="up"] {
+  --reveal-y: 44px;
+}
+
+[data-reveal-dir="down"] {
+  --reveal-y: -44px;
+}
+
+[data-reveal-dir="zoom"] {
+  --reveal-scale: 0.94;
+}
+
+/* hidden until the script takes over (prevents a flash before hydration) */
+html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
+:is(.reveal, [data-reveal])[data-reveal-state="idle"] {
+  opacity: 0;
+}
+
+/* slide + fade run as two separate animations so the motion feels soft and continuous */
+:is(.reveal, [data-reveal])[data-reveal-state="in"] {
+  animation:
+    reveal-move 1400ms var(--reveal-ease) var(--reveal-delay, 0ms) both,
+    reveal-fade 1000ms ease-out var(--reveal-delay, 0ms) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes reveal-move {
+  from {
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
   from {
     opacity: 0;
-    transform: translateY(24px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -270,7 +324,10 @@
     scroll-behavior: auto !important;
   }
 
-  .reveal {
-    animation: none;
+  .reveal,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }

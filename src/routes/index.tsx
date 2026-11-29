@@ -301,7 +301,7 @@ function HomePage() {
               />
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div data-reveal="up" className="mt-12 text-center">
             <Button asChild variant="gold">
               <Link to="/events">
                 View All Services <ArrowRight />
@@ -384,17 +384,26 @@ function HomePage() {
         />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto max-w-4xl px-5 text-center">
-          <p className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-on-media-accent">
+          <p
+            data-reveal="up"
+            className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-on-media-accent"
+          >
             Begin Your Story
           </p>
-          <h2 className="mt-5 font-display text-5xl font-semibold text-on-media md:text-7xl">
+          <h2
+            data-reveal="left"
+            className="mt-5 font-display text-5xl font-semibold text-on-media md:text-7xl"
+          >
             Let&apos;s create something worth remembering.
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-on-media-muted md:text-lg">
+          <p
+            data-reveal="right"
+            className="mx-auto mt-6 max-w-2xl text-base leading-8 text-on-media-muted md:text-lg"
+          >
             Whether it&apos;s your wedding, a family celebration or a business project, we&apos;d
             love to hear what you&apos;re planning.
           </p>
-          <Button asChild variant="gold" size="lg" className="mt-8">
+          <Button asChild variant="gold" size="lg" className="mt-8" data-reveal="up">
             <Link to="/contact" search={{ event: undefined, service: undefined }}>
               Start an Enquiry <ArrowRight />
             </Link>

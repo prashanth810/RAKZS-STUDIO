@@ -67,7 +67,7 @@ function PrivacyPolicyPage() {
 
       <section className="section-band">
         <div className="mx-auto max-w-4xl px-5 lg:px-8">
-          <p className="text-sm uppercase tracking-[0.22em] text-primary">Last updated: 2026</p>
+          <p data-reveal="left" className="text-sm uppercase tracking-[0.22em] text-primary">Last updated: 2026</p>
           <div className="mt-10 grid gap-4">
             {sections.map((section, index) => (
               <article key={section.title} className="reveal rounded-lg border border-border bg-card p-7 shadow-cinematic">
@@ -78,7 +78,7 @@ function PrivacyPolicyPage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-3">
+          <div data-reveal="up" className="mt-12 flex flex-wrap gap-3">
             <Button asChild variant="gold">
               <Link to="/contact" search={{ event: undefined, service: undefined }}>
                 Start an Enquiry <ArrowRight />
