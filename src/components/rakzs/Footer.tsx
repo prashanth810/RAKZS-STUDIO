@@ -16,10 +16,10 @@ const quickLinks = [
 // label = text shown in the footer, value = service name the contact form understands
 const serviceLinks = [
   { label: "Weddings & Engagements", value: "Wedding & Engagement" },
-  { label: "Pre-Wedding & Couples", value: "Pre-Wedding & Couple" },
-  { label: "Family Celebrations", value: "Family Function" },
-  { label: "Corporate & Business Events", value: "Corporate & Business" },
-  { label: "Brand & Creative", value: "Commercial & Creative" },
+  { label: "Pre-Wedding & Couple Shoots", value: "Pre-Wedding & Couple" },
+  { label: "Family Celebrations & Events", value: "Family Function" },
+  { label: "Corporate & Business Photography", value: "Corporate & Business" },
+  { label: "Commercial, Product & Brand Photography", value: "Commercial & Creative" },
 ];
 
 const socialLinks = [

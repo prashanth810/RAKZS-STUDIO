@@ -430,8 +430,8 @@ export function ProcessTimeline({
 
   return (
     <section className="section-band">
-      <div className="mx-auto max-w-[95%] px-5 lg:px-8">
-        <div className="relative overflow-hidden rounded-lg bg-card px-5 py-12 md:px-10 md:py-16">
+      <div className="mx-auto w-full px-4 sm:px-5 lg:px-8">
+        <div className="relative overflow-hidden rounded-lg bg-card px-4 py-12 sm:px-6 md:px-8 md:py-16">
           {/* Heading */}
           <div data-reveal="up" className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">{kicker}</p>

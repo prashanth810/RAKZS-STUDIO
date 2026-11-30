@@ -112,28 +112,28 @@ const serviceCards: Record<
   },
   "pre-wedding-couple": {
     eyebrow: "Before Forever",
-    title: "Pre-Wedding & Couples",
+    title: "Pre-Wedding & Couple Shoots",
     description:
       "Before the wedding celebrations begin, create photographs and films that tell the story of just the two of you.",
     cta: "Explore Shoots",
   },
   "family-function": {
     eyebrow: "Family Milestones",
-    title: "Family Celebrations",
+    title: "Family Celebrations & Events",
     description:
       "From birthdays to meaningful traditions, we preserve the moments your family will love looking back on.",
     cta: "Explore Celebrations",
   },
   "corporate-business": {
     eyebrow: "The Professional Frame",
-    title: "Corporate & Business Events",
+    title: "Corporate & Business Photography",
     description:
       "Professional photography and films for the people, achievements and events that represent your organisation.",
     cta: "Explore Events",
   },
   "commercial-creative": {
     eyebrow: "Brand in Focus",
-    title: "Brand & Creative",
+    title: "Commercial, Product & Brand Photography",
     description:
       "Thoughtful photography and films that help people discover your products, services and business.",
     cta: "Explore Brand Work",
@@ -391,13 +391,13 @@ function HomePage() {
             Begin Your Story
           </p>
           <h2
-            data-reveal="left"
+            data-reveal="up"
             className="mt-5 font-display text-5xl font-semibold text-on-media md:text-7xl"
           >
             Let&apos;s create something worth remembering.
           </h2>
           <p
-            data-reveal="right"
+            data-reveal="up"
             className="mx-auto mt-6 max-w-2xl text-base leading-8 text-on-media-muted md:text-lg"
           >
             Whether it&apos;s your wedding, a family celebration or a business project, we&apos;d

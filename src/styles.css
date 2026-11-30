@@ -398,6 +398,15 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
   }
 }
 
+.cinematic-video-frame {
+  transform-origin: top left;
+}
+
+.cinematic-video-control {
+  transform: scale(var(--video-ui-scale, 1));
+  transform-origin: center;
+}
+
 @media (max-width: 767px) {
   :root {
     --hero-overlay: linear-gradient(0deg, oklch(0.06 0.01 55 / 93%) 0%, oklch(0.06 0.01 55 / 42%) 100%);
