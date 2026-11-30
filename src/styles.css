@@ -346,51 +346,36 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
   backface-visibility: hidden;
 }
 
-html.reveal-js .process-steps:not([data-process-visible="true"]) .process-step,
-html.reveal-js .process-steps:not([data-process-visible="true"]) .process-connector {
-  opacity: 0;
-}
-
-.process-steps[data-process-visible="true"] .process-step {
-  animation: process-step-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
+/* ── Process timeline: scroll-driven (steps + line go forward AND reverse with scroll) ── */
 .process-connector {
-  transform-box: fill-box;
-  transform-origin: left center;
   color: color-mix(in oklab, var(--color-primary) 35%, transparent);
 }
 
-.process-steps[data-process-visible="true"] .process-connector {
-  animation: process-connector-darken 700ms ease 4200ms forwards;
+.process-connector-dark {
+  color: #874722;
 }
 
-.process-steps[data-process-visible="true"] .process-step::before {
-  animation: process-mobile-connector-darken 700ms ease 4200ms forwards;
+/* hidden until its step is reached; hides again when you scroll back up */
+.process-steps[data-scroll-driven="true"] .process-step {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-@keyframes process-step-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.process-steps[data-scroll-driven="true"] .process-step[data-active="true"] {
+  opacity: 1;
+  transform: none;
 }
 
-@keyframes process-connector-darken {
-  to {
-    color: #874722;
-  }
+/* mobile vertical line turns dark when the next step is reached, light again on reverse */
+.process-step::before {
+  transition: border-color 500ms ease;
 }
 
-@keyframes process-mobile-connector-darken {
-  to {
-    border-color: #874722;
-  }
+.process-step[data-line="true"]::before {
+  border-color: #874722;
 }
 
 @keyframes reveal-move {
@@ -440,18 +425,21 @@ html.reveal-js .process-steps:not([data-process-visible="true"]) .process-connec
     animation: none !important;
   }
 
-  .process-steps[data-process-visible="true"] .process-step,
-  .process-steps[data-process-visible="true"] .process-connector {
-    opacity: 1;
-    transform: none;
-    animation: none !important;
+  .process-steps .process-step {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
-  .process-steps[data-process-visible="true"] .process-connector {
+  .process-connector {
     color: #874722;
   }
 
-  .process-steps[data-process-visible="true"] .process-step::before {
+  .process-connector-dark {
+    display: none;
+  }
+
+  .process-step::before {
     border-color: #874722;
   }
 }

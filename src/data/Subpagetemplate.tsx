@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -363,7 +363,11 @@ export function ProcessTimeline({
   const [firstLine, ...restLines] = title.split("\n");
   const total = steps.length;
   const timelineRef = useRef<HTMLOListElement>(null);
-  const [timelineVisible, setTimelineVisible] = useState(false);
+  const maskRectRef = useRef<SVGRectElement>(null);
+  const maskId = `process-mask-${useId().replace(/:/g, "")}`;
+  // How many steps are currently "on" (driven by scroll – goes up AND down)
+  const [activeCount, setActiveCount] = useState(total);
+  const [scrollDriven, setScrollDriven] = useState(false);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -373,23 +377,56 @@ export function ProcessTimeline({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setTimelineVisible(true);
+      setActiveCount(total);
+      setScrollDriven(false);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setTimelineVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0 },
-    );
-    observer.observe(timeline);
+    setScrollDriven(true);
+    const desktop = window.matchMedia("(min-width: 768px)");
+    let frame = 0;
 
-    return () => observer.disconnect();
-  }, []);
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      let count = 0;
+
+      if (desktop.matches) {
+        // progress 0 -> 1 while the timeline travels from 80% to 30% of the screen height
+        const top = timeline.getBoundingClientRect().top;
+        const raw = (vh * 0.8 - top) / (vh * 0.5);
+        const progress = Math.min(1, Math.max(0, raw));
+        if (raw >= 0) count = Math.min(total, Math.floor(progress * (total - 1) + 0.0001) + 1);
+
+        // dark line runs from the 1st circle (x=100) to the last (x=900) – reverses on scroll up
+        const rect = maskRectRef.current;
+        if (rect) rect.setAttribute("width", raw < 0 ? "0" : String(100 + 800 * progress));
+      } else {
+        // mobile (vertical): a step turns on when it reaches 75% of the screen height
+        const items = Array.from(timeline.children).filter(
+          (el) => el.tagName === "LI",
+        ) as HTMLElement[];
+        items.forEach((el, i) => {
+          if (el.getBoundingClientRect().top < vh * 0.75) count = i + 1;
+        });
+      }
+
+      setActiveCount((prev) => (prev === count ? prev : count));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [total]);
 
   return (
     <section className="section-band">
@@ -409,7 +446,7 @@ export function ProcessTimeline({
           {/* Steps */}
           <ol
             ref={timelineRef}
-            data-process-visible={timelineVisible ? "true" : undefined}
+            data-scroll-driven={scrollDriven ? "true" : undefined}
             className={cn("process-steps relative mt-12 grid md:mt-16", processColumns[total])}
           >
             {/* Dotted wavy connector (desktop only, sits behind the images) */}
@@ -420,6 +457,19 @@ export function ProcessTimeline({
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute inset-x-0 top-0 hidden h-40 w-full md:block"
               >
+                <defs>
+                  <mask
+                    id={maskId}
+                    maskUnits="userSpaceOnUse"
+                    x="0"
+                    y="0"
+                    width="1000"
+                    height="160"
+                  >
+                    <rect ref={maskRectRef} x="0" y="0" width="0" height="160" fill="white" />
+                  </mask>
+                </defs>
+                {/* light (base) line */}
                 <path
                   d="M100,64 C200,64 200,144 300,144 C400,144 400,64 500,64 C600,64 600,144 700,144 C800,144 800,64 900,64"
                   fill="none"
@@ -430,6 +480,18 @@ export function ProcessTimeline({
                   vectorEffect="non-scaling-stroke"
                   className="process-connector"
                 />
+                {/* dark line – revealed / hidden by the scroll mask */}
+                <path
+                  d="M100,64 C200,64 200,144 300,144 C400,144 400,64 500,64 C600,64 600,144 700,144 C800,144 800,64 900,64"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 6"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  mask={`url(#${maskId})`}
+                  className="process-connector-dark"
+                />
               </svg>
             ) : null}
 
@@ -437,10 +499,15 @@ export function ProcessTimeline({
               const image = images[index];
               const isLow = index % 2 === 1; // 02 & 04 sit lower; 01 / 03 / 05 sit higher
               const isLast = index === total - 1;
+              const isActive = index < activeCount;
+              // mobile vertical line below this step turns dark once the NEXT step is on
+              const lineDark = index + 1 < activeCount;
 
               return (
                 <li
                   key={step.title}
+                  data-active={isActive ? "true" : undefined}
+                  data-line={lineDark ? "true" : undefined}
                   className={cn(
                     "process-step relative flex gap-5 pb-10 md:flex-col md:items-center md:gap-0 md:px-3 md:pb-0 md:text-center",
                     isLow && "md:pt-20",
@@ -448,7 +515,6 @@ export function ProcessTimeline({
                     !isLast &&
                       "before:absolute before:left-10 before:top-20 before:h-[calc(100%-5rem)] before:border-l-2 before:border-dashed before:border-primary/40 md:before:hidden",
                   )}
-                  style={{ animationDelay: `${index * 800}ms` }}
                 >
                   {/* Image + number badge */}
                   <div className="relative z-10 shrink-0">
