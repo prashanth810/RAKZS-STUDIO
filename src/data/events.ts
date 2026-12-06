@@ -8,6 +8,11 @@ import corporateHero from "@/assets/rakzs-corporate.jpg";
 import productHero from "@/assets/rakzs-product.jpg";
 import familyPortrait from "@/assets/rakzs-family.jpg";
 import brandingHero from "@/assets/rakzs-branding.jpg";
+import weddingsEngagementsImage from "@/assets/weddings_engagements.webp";
+import preWeddingCoupleImage from "@/assets/prewedding_couple.webp";
+import familyCelebrationsImage from "@/assets/family_celebrations.webp";
+import corporateBusinessImage from "@/assets/corporate_business.webp";
+import commercialProductBrandImage from "@/assets/commercial_product_brand.webp";
 
 export type EventCategory =
   | "Weddings"
@@ -1634,7 +1639,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "wedding-engagement",
     label: "Wedding & Engagement",
     eventCategories: ["Weddings"],
-    image: weddingHero,
+    image: weddingsEngagementsImage,
     kicker: "The Big Day",
     cardTitle: "Weddings & Engagements",
     description:
@@ -1698,7 +1703,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "pre-wedding-couple",
     label: "Pre-Wedding & Couple",
     eventCategories: ["Pre-Weddings"],
-    image: preWeddingHero,
+    image: preWeddingCoupleImage,
     kicker: "Before Forever",
     cardTitle: "Pre-Wedding & Couple Shoots",
     description:
@@ -1745,7 +1750,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "family-function",
     label: "Family Function",
     eventCategories: ["Maternity", "Newborn", "Birthdays", "Family"],
-    image: familyHero,
+    image: familyCelebrationsImage,
     kicker: "Family Milestones",
     cardTitle: "Family Celebrations & Events",
     description:
@@ -1808,7 +1813,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "corporate-business",
     label: "Corporate & Business",
     eventCategories: ["Corporate", "Events & Celebrations"],
-    image: corporateHero,
+    image: corporateBusinessImage,
     kicker: "The Professional Frame",
     cardTitle: "Corporate & Business Photography",
     description:
@@ -1856,7 +1861,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "commercial-creative",
     label: "Commercial & Creative",
     eventCategories: ["Products", "Fashion", "Personal Branding"],
-    image: brandingHero,
+    image: commercialProductBrandImage,
     kicker: "Brand in Focus",
     cardTitle: "Commercial, Product & Brand Photography",
     description:
