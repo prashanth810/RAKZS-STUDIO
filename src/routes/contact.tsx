@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 
-import familyHero from "@/assets/rakzs-family-maternity.jpg";
+import contactBanner from "@/assets/Contact-Banner.png";
 import { ContactForm } from "@/components/rakzs/ContactForm";
 import { PageHero } from "@/components/rakzs/PageHero";
 import { SectionHeader } from "@/components/rakzs/SectionHeader";
@@ -54,7 +54,7 @@ function ContactPage() {
         eyebrow="Contact"
         title="Tell us the story you want remembered."
         description="Share your date, location, and the coverage you have in mind. We reply personally and plan every shoot by conversation."
-        image={familyHero}
+        image={contactBanner}
       />
 
       <section id="enquiry" className="section-band scroll-mt-24">

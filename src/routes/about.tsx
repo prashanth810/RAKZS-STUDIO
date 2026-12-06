@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Clapperboard, Heart, Sparkles, Users } from "lucide-react";
 import aboutBanner from "@/assets/About-Banner.png";
-import weddingHero from "@/assets/rakzs-hero-wedding.jpg";
-import preWeddingHero from "@/assets/rakzs-prewedding.jpg";
+import photographyCard from "@/assets/About-card2.png.png";
+import cinematographyCard from "@/assets/About-card3.png";
+import editingCard from "@/assets/About-card1.png";
 import familyHero from "@/assets/rakzs-family-maternity.jpg";
-import editorialHero from "@/assets/rakzs-commercial-fashion.jpg";
 import { PageHero } from "@/components/rakzs/PageHero";
 import { SectionHeader } from "@/components/rakzs/SectionHeader";
 import { Button } from "@/components/ui/button";
@@ -35,21 +35,21 @@ export const Route = createFileRoute("/about")({
 const craft = [
   {
     role: "Photography",
-    image: weddingHero,
+    image: photographyCard,
     alt: "Wedding photography by RAKZS Studio",
     title: "The moments you want to remember.",
     text: "From genuine emotions to carefully composed portraits, we capture the details that tell your story.",
   },
   {
     role: "Cinematography",
-    image: preWeddingHero,
+    image: cinematographyCard,
     alt: "Cinematic pre-wedding frame by RAKZS Studio",
     title: "The moments you want to experience again.",
     text: "Movement, expressions and atmosphere come together to bring your memories back to life.",
   },
   {
     role: "Editing & Finishing",
-    image: editorialHero,
+    image: editingCard,
     alt: "Edited and finished photograph by RAKZS Studio",
     title: "The care that brings every frame together.",
     text: "Thoughtful selection, colour and editing help give photographs and films a consistent, natural finish.",

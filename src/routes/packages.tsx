@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import weddingHero from "@/assets/rakzs-hero-wedding.jpg";
+import packagesBanner from "@/assets/Packages-Banner.png";
 import { PackageBuilder } from "@/components/ui/Packagebuilder";
 import { PricingTiers } from "@/components/ui/Pricingtiers";
 import { PageHero } from "@/components/rakzs/PageHero";
@@ -44,7 +44,7 @@ function PackagesPage() {
         eyebrow="Photography & Film Packages"
         title="Your Story. Your Coverage. Your Choice."
         description="Choose a package or build your own coverage. Share your requirements with us directly on WhatsApp."
-        image={weddingHero}
+        image={packagesBanner}
       />
       <PricingTiers />
       <PackageBuilder />

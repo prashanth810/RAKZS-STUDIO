@@ -8,11 +8,11 @@ import corporateHero from "@/assets/rakzs-corporate.jpg";
 import productHero from "@/assets/rakzs-product.jpg";
 import familyPortrait from "@/assets/rakzs-family.jpg";
 import brandingHero from "@/assets/rakzs-branding.jpg";
-import weddingsEngagementsImage from "@/assets/weddings_engagements.webp";
-import preWeddingCoupleImage from "@/assets/prewedding_couple.webp";
-import familyCelebrationsImage from "@/assets/family_celebrations.webp";
-import corporateBusinessImage from "@/assets/corporate_business.webp";
-import commercialProductBrandImage from "@/assets/commercial_product_brand.webp";
+import weddingsEngagementsImage from "@/assets/weddings_engagements.png";
+import preWeddingCoupleImage from "@/assets/prewedding_couple.png";
+import familyCelebrationsImage from "@/assets/family_celebrations.png";
+import corporateBusinessImage from "@/assets/corporate_business.png";
+import commercialProductBrandImage from "@/assets/commercial_product_brand.png";
 
 export type EventCategory =
   | "Weddings"

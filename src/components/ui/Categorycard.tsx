@@ -26,7 +26,11 @@ export function CategoryCard({
   return (
     <article className="group reveal overflow-hidden rounded-lg border border-border bg-card shadow-cinematic">
       {serviceLink ? (
-        <Link to="/services" className="block overflow-hidden">
+        <Link
+          to="/events/category/$category"
+          params={{ category: category.slug }}
+          className="block overflow-hidden"
+        >
           <img
             src={category.image}
             alt={title}
@@ -73,7 +77,7 @@ export function CategoryCard({
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
         <Button asChild variant="outlineGold" className="mt-6">
           {serviceLink ? (
-            <Link to="/services">
+            <Link to="/events/category/$category" params={{ category: category.slug }}>
               {cta} <ArrowUpRight className="size-4" />
             </Link>
           ) : (

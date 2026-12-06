@@ -3,6 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeft, Aperture, Clapperboard, Images, Sparkles } from "lucide-react";
 
 import heroBannerVideo from "@/data/herobannervideo.mp4";
+import homeBanner2 from "@/assets/Home-banner-2.png";
+import homeBanner3 from "@/assets/Home-banner-3.png";
 import preWeddingHero from "@/assets/rakzs-prewedding.jpg";
 import familyHero from "@/assets/rakzs-family-maternity.jpg";
 import { Button } from "@/components/ui/button";
@@ -21,6 +23,7 @@ import refineDeliverImg from "@/assets/refine_deliver.png";
 
 const heroSlides = [
   {
+    media: { type: "video", src: heroBannerVideo },
     eyebrow: "Wedding Photography · Cinematic Films",
     title: (
       <>
@@ -35,6 +38,7 @@ const heroSlides = [
       "Capturing weddings, pre-wedding celebrations and meaningful moments through timeless photography and cinematic storytelling across Telangana.",
   },
   {
+    media: { type: "image", src: homeBanner2 },
     eyebrow: "Every Chapter · Every Milestone",
     title: (
       <>
@@ -49,6 +53,7 @@ const heroSlides = [
       "From the first moments of life to birthdays, weddings, family celebrations and golden anniversaries, we capture the memories that make every stage of life special.",
   },
   {
+    media: { type: "image", src: homeBanner3 },
     eyebrow: "Photography · Cinematic Films · Telangana",
     title: (
       <>
@@ -169,17 +174,29 @@ function HomePage() {
   return (
     <>
       <section className="relative flex min-h-screen items-end overflow-hidden pt-24">
-        <video
-          className="absolute inset-0 size-full object-cover"
-          autoPlay
-          muted
-          preload="auto"
-          loop
-          playsInline
-          aria-hidden="true"
-        >
-          <source src={heroBannerVideo} type="video/mp4" />
-        </video>
+        {slide.media.type === "video" ? (
+          <video
+            className="absolute inset-0 size-full object-cover"
+            autoPlay
+            muted
+            preload="auto"
+            loop
+            playsInline
+            aria-hidden="true"
+          >
+            <source src={slide.media.src} type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src={slide.media.src}
+            alt=""
+            className="absolute inset-0 size-full object-cover"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            aria-hidden="true"
+          />
+        )}
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 md:pb-24 lg:px-8">
           <div
