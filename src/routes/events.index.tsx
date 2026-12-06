@@ -44,6 +44,7 @@ function EventsPage() {
                   category={category}
                   count={getSubPagesByCategory(category.slug).length}
                   featured={index % 5 === 0}
+                  serviceLink
                 />
               </div>
             ))}

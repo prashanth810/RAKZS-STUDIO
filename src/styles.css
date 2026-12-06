@@ -63,7 +63,7 @@
   --video-panel: oklch(0.935 0.026 76);
   --shadow-cinematic: 0 22px 60px oklch(0.4 0.03 62 / 14%);
   --shadow-gold: 0 10px 32px oklch(0.585 0.098 74 / 18%);
-  --hero-overlay: linear-gradient(180deg, oklch(0.08 0.012 55 / 64%) 0%, transparent 27%), linear-gradient(90deg, oklch(0.1 0.012 55 / 88%) 0%, oklch(0.1 0.012 55 / 52%) 50%, oklch(0.1 0.012 55 / 14%) 100%), linear-gradient(0deg, oklch(0.1 0.012 55 / 76%) 0%, transparent 55%);
+  --hero-overlay: linear-gradient(180deg, oklch(0.08 0.012 55 / 42%) 0%, transparent 27%), linear-gradient(90deg, oklch(0.1 0.012 55 / 65%) 0%, oklch(0.1 0.012 55 / 35%) 50%, oklch(0.1 0.012 55 / 10%) 100%), linear-gradient(0deg, oklch(0.1 0.012 55 / 55%) 0%, transparent 55%);
   /* Text placed over cinematic imagery stays luminous in both themes */
   --on-media: oklch(0.975 0.016 88);
   --on-media-muted: oklch(0.88 0.02 86);
@@ -94,7 +94,7 @@
   --video-panel: oklch(0.125 0.025 55);
   --shadow-cinematic: 0 24px 80px oklch(0.03 0.01 60 / 55%);
   --shadow-gold: 0 10px 32px oklch(0.78 0.105 83 / 16%);
-  --hero-overlay: linear-gradient(180deg, oklch(0.04 0.008 55 / 68%) 0%, transparent 27%), linear-gradient(90deg, oklch(0.06 0.01 55 / 92%) 0%, oklch(0.06 0.01 55 / 58%) 50%, oklch(0.06 0.01 55 / 18%) 100%), linear-gradient(0deg, oklch(0.06 0.01 55 / 78%) 0%, transparent 55%);
+  --hero-overlay: linear-gradient(180deg, oklch(0.04 0.008 55 / 46%) 0%, transparent 27%), linear-gradient(90deg, oklch(0.06 0.01 55 / 70%) 0%, oklch(0.06 0.01 55 / 38%) 50%, oklch(0.06 0.01 55 / 12%) 100%), linear-gradient(0deg, oklch(0.06 0.01 55 / 58%) 0%, transparent 55%);
 }
 
 @layer base {
@@ -409,7 +409,11 @@ html.reveal-js :is(.reveal, [data-reveal]):not([data-reveal-state]),
 
 @media (max-width: 767px) {
   :root {
-    --hero-overlay: linear-gradient(0deg, oklch(0.06 0.01 55 / 93%) 0%, oklch(0.06 0.01 55 / 42%) 100%);
+    --hero-overlay: linear-gradient(0deg, oklch(0.06 0.01 55 / 72%) 0%, oklch(0.06 0.01 55 / 24%) 100%);
+  }
+
+  .dark {
+    --hero-overlay: linear-gradient(0deg, oklch(0.06 0.01 55 / 76%) 0%, oklch(0.06 0.01 55 / 28%) 100%);
   }
 }
 

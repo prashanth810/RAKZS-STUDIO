@@ -9,8 +9,7 @@ import RAKZS_Logo from "../../assets/Brand_logo.png";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Services", to: "/events" },
-  // { label: "Services", to: "/services" },
+  { label: "Services", to: "/services" },
   { label: "Packages", to: "/packages" },
   // { label: "Contact", to: "/contact" },
 ] as const;

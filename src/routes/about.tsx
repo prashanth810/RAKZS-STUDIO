@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Clapperboard, Heart, Sparkles, Users } from "lucide-react";
+import aboutBanner from "@/assets/About-Banner.png";
 import weddingHero from "@/assets/rakzs-hero-wedding.jpg";
 import preWeddingHero from "@/assets/rakzs-prewedding.jpg";
 import familyHero from "@/assets/rakzs-family-maternity.jpg";
@@ -84,7 +85,7 @@ function AboutPage() {
         eyebrow="About RAKZS Studio"
         title="We preserve the feeling, not only the frame."
         description="Every celebration has its own people, emotions and moments worth remembering. We capture them through thoughtful photography and cinematic films, with care for what makes each story personal."
-        image={weddingHero}
+        image={aboutBanner}
       />
       <section className="section-band">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-2 lg:px-8">

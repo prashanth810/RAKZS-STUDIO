@@ -21,40 +21,44 @@ import refineDeliverImg from "@/assets/refine_deliver.png";
 
 const heroSlides = [
   {
-    eyebrow: "Photography",
+    eyebrow: "Wedding Photography · Cinematic Films",
     title: (
       <>
-        Every Moment
+        Wedding Photography
         <br />
-        Has a Story.
+        &amp; Cinematic Films
+        <br />
+        in Hyderabad
       </>
     ),
     description:
-      "Editorial photographs shaped around honest emotion, considered light, and memories that last.",
+      "Capturing weddings, pre-wedding celebrations and meaningful moments through timeless photography and cinematic storytelling across Telangana.",
   },
   {
-    eyebrow: "Photography · Film · Post-Production",
+    eyebrow: "Every Chapter · Every Milestone",
     title: (
       <>
-        Stories in
+        Every Chapter
         <br />
-        Motion.
+        Deserves to Be
+        <br />
+        Remembered
       </>
     ),
     description:
-      "Cinematic films that bring the atmosphere, movement, and feeling of your celebration to life.",
+      "From the first moments of life to birthdays, weddings, family celebrations and golden anniversaries, we capture the memories that make every stage of life special.",
   },
   {
-    eyebrow: "Editing",
+    eyebrow: "Photography · Cinematic Films · Telangana",
     title: (
       <>
-        The Final Frame
+        Your Milestones,
         <br />
-        Feels Like You.
+        Beautifully Told
       </>
     ),
     description:
-      "Thoughtful retouching, grading, and finishing that gives every image and film a distinctive point of view.",
+      "Whether it’s a wedding, a family gathering or a once-in-a-lifetime celebration, our photography and cinematic films turn genuine moments into stories to revisit for years to come.",
   },
 ] as const;
 
@@ -185,7 +189,7 @@ function HomePage() {
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-on-media-accent">
               {slide.eyebrow}
             </p>
-            <h1 className="mt-5 font-display text-6xl font-semibold leading-[0.95] text-on-media md:text-8xl">
+            <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] text-on-media md:text-7xl">
               {slide.title}
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-on-media-muted md:text-lg">
